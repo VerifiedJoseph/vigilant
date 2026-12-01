@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    groups:
+      phpstan:
+        patterns:
+          - "phpstan/*"
     ignore:
       - dependency-name: "guzzlehttp/guzzle"
         update-types: ["version-update:semver-major"]
