@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.12.1](https://github.com/VerifiedJoseph/vigilant/releases/tag/v1.12.1) - 2026-12-01
+
+- Updated guzzlehttp/guzzle from 7.16.1 to 7.17.0 ([`1b8c6be`](https://github.com/VerifiedJoseph/vigilant/commit/1b8c6be231288b0f79b2afbf27c8ab8a7c7e0a0c))
+- Updated symfony/yaml from 7.4.23 to 7.4.24 ([`e9a014f`](https://github.com/VerifiedJoseph/vigilant/commit/e9a014f8a8955a3c3329478966881769244d4069))
+- Dockerfile: Updated alpine from 3.24.3 to 3.24.4 ([`2949e62`](https://github.com/VerifiedJoseph/vigilant/commit/2949e627511cff96428e81a6d0cb732a9b4ac6b7))
+- Dockerfile: Updated composer from 2.10.3 to 2.11.2 ([`16e10ee`](https://github.com/VerifiedJoseph/vigilant/commit/16e10ee912fbc2261882b57bfc9a0e2689070e65))
+
 ## [1.12.0](https://github.com/VerifiedJoseph/vigilant/releases/tag/v1.12.0) - 2026-11-16
 
 - Rewrote sending notifications ([`5faa4b6`](https://github.com/VerifiedJoseph/vigilant/commit/5faa4b6b77d3e6c1245545f3f7f3f0a9b5dc32c5))
