@@ -151,6 +151,8 @@ final class Check
 
             $this->cache->addItem($hash);
         }
+
+        $this->cache->save();
     }
 
     /**
