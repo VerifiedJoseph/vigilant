@@ -87,11 +87,11 @@ class Message
      */
     private function truncate(string $text): string
     {
-        $text = substr($text, 0, $this->truncateLength);
-        $breakpoint = strrpos($text, '.');
+        $text = mb_substr($text, 0, $this->truncateLength);
+        $breakpoint = mb_strrpos($text, '.');
 
         if ($breakpoint !== false) {
-            $text = substr($text, 0, $breakpoint);
+            $text = mb_substr($text, 0, $breakpoint);
         }
 
         return $text . '...';
@@ -104,7 +104,7 @@ class Message
      */
     private function needsTruncating(string $text): bool
     {
-        if (strlen($text) <= $this->truncateLength) {
+        if (mb_strlen($text) <= $this->truncateLength) {
             return false;
         }
 
@@ -112,7 +112,7 @@ class Message
             return true;
         }
 
-        if (strlen($text) > $this->fallbackTruncateLength) {
+        if (mb_strlen($text) > $this->fallbackTruncateLength) {
             $this->truncateLength = $this->fallbackTruncateLength;
             return true;
         }
