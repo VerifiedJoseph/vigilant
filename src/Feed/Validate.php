@@ -177,7 +177,7 @@ final class Validate
         if ($this->details['truncate'] === true && array_key_exists('truncate_length', $this->details) === true) {
             if ($this->details['truncate_length'] === null || $this->details['truncate_length'] === '') {
                 throw new FeedsException(
-                    sprintf('No truncate length given for feed: %s', $this->details['truncate_length'])
+                    sprintf('No truncate length given for feed: %s', $this->details['name'])
                 );
             }
 
