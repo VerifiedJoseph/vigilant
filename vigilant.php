@@ -30,7 +30,9 @@ try {
         if ($feed->details->hasActiveHours() === false || $feed->activeHours->isEnabled() === true) {
             if ($feed->check->isDue() === true) {
                 $feed->check->check();
-                $notify->send($feed->check->getMessages());
+
+                $hashes = $notify->send($feed->check->getMessages());
+                $feed->check->cacheHashes($hashes);
 
                 if (
                     $feed->details->hasActiveHours() === true &&

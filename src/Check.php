@@ -115,6 +115,7 @@ final class Check
 
             if ($this->cache->getErrorCount() >= 4) {
                 $this->messages[] = new Message(
+                    null,
                     '[Vigilant] Error when fetching ' . $this->details->getName(),
                     $err->getMessage()
                 );
@@ -134,6 +135,19 @@ final class Check
             $this->cache->updateNextCheck($timestamp, $this->details->getInterval());
             $this->cache->setLastCheck($timestamp);
             $this->cache->save();
+        }
+    }
+
+    /**
+     * Cache item hash IDs of successfully sent messages
+     * @param array<int, null|string> $hashes 
+     */
+    public function cacheHashes(array $hashes): void
+    {
+        foreach ($hashes as $hash) {
+            if ($hash === null) continue;
+
+            $this->cache->addItem($hash);
         }
     }
 
@@ -159,6 +173,7 @@ final class Check
 
                 if ($this->cache->isFirstCheck() === false) {
                     $this->messages[] = new Message(
+                        $hash,
                         $title,
                         $body,
                         $item->getLink(),
@@ -168,7 +183,7 @@ final class Check
                     );
                 }
 
-                $this->cache->addItem($hash);
+                //$this->cache->addItem($hash);
             }
         }
 

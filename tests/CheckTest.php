@@ -176,6 +176,40 @@ class CheckTest extends TestCase
     }
 
     /**
+     * Test `cacheHashes()`
+     */
+    public function testCacheHashes(): void
+    {
+        $this->createCacheFIle(sha1($this->feed['url']), $this->cache);
+
+        $mock = new GuzzleHttp\Handler\MockHandler([
+            new GuzzleHttp\Psr7\Response(200, body: (string) file_get_contents('tests/files/rss-feed.xml'))
+        ]);
+        $fetch = new Request(
+            self::$config->getUserAgent(),
+            new \GuzzleHttp\Client([
+                'handler' => GuzzleHttp\HandlerStack::create($mock)
+            ])
+        );
+
+        $details = new Details($this->feed);
+        $check = new check($details, $fetch, self::$config, self::$logger);
+
+        $this->expectOutputRegex('/Found 1 new item\(s\)/');
+
+        $check->check();
+        $messages = $check->getMessages();
+
+        $check->cacheHashes([$messages[0]->getId(), null]);
+
+        $reflection = new ReflectionClass($check);
+        $cache = $reflection->getProperty('cache')->getValue($check);
+
+        $this->assertContains($messages[0]->getId(), $cache->getItems());
+        $this->assertNotContains(null, $cache->getItems());
+    }
+
+    /**
      * Test `check()` with a feed that has `title_override` configured in its feed.yaml entry
      */
     public function testCheckWithTitleOverrideConfigured(): void
