@@ -74,8 +74,11 @@ class ServiceConfig
             'server' => $this->config->getNtfyUrl(),
             'topic' => $this->config->getNtfyTopic(),
             'priority' => $this->config->getNtfyPriority(),
-            'token' => $this->config->getNtfyToken()
         ];
+
+        if ($this->config->getNtfyToken() !== null) {
+            $config['token'] = $this->config->getNtfyToken();
+        }
 
         if ($details->getNtfyUrl() !== null) {
             $config['server'] = $details->getNtfyUrl();
