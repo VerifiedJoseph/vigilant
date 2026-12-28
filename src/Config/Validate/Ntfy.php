@@ -32,7 +32,7 @@ class Ntfy extends AbstractValidator
     {
         if ($this->hasEnv('NOTIFICATION_NTFY_PRIORITY') === true) {
             if (is_numeric($this->getEnv('NOTIFICATION_NTFY_PRIORITY')) === false) {
-                throw new ConfigException('Ntfy priority value is not a number [VIGILANT_NOTIFICATION_NTFY_TOPIC]');
+                throw new ConfigException('Ntfy priority value is not a number [VIGILANT_NOTIFICATION_NTFY_PRIORITY]');
             }
 
             $this->config['notification_ntfy_priority'] = (int) $this->getEnv('NOTIFICATION_NTFY_PRIORITY');
