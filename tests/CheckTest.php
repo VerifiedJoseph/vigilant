@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
 use MockFileSystem\MockFileSystem as mockfs;
 use Vigilant\Check;
+use Vigilant\Cache;
 use Vigilant\Feed\Details;
 use Vigilant\Config;
 use Vigilant\Logger;
@@ -207,6 +208,9 @@ class CheckTest extends TestCase
 
         $this->assertContains($messages[0]->getId(), $cache->getItems());
         $this->assertNotContains(null, $cache->getItems());
+
+        $cacheData = $this->getCacheData(sha1($this->feed['url']));
+        $this->assertContains($messages[0]->getId(), $cacheData['items']);
     }
 
     /**
@@ -323,5 +327,11 @@ class CheckTest extends TestCase
     private function createCacheFIle(string $filename, array $data): void
     {
         file_put_contents(mockfs::getUrl('/' . $filename), json_encode($data));
+    }
+
+    private function getCacheData(string $filename): array
+    {
+        $json = file_get_contents(mockfs::getUrl('/' . $filename));
+        return json_decode($json, associative: true);
     }
 }
