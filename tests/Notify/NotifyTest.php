@@ -54,7 +54,7 @@ class NotifyTest extends TestCase
         );
 
         $hashIds = $notify->send($messages);
-        
+
         $this->assertEquals([$hashId], $hashIds);
     }
 

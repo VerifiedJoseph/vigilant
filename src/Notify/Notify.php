@@ -62,7 +62,7 @@ class Notify
                     $this->createHeaders()
                 );
 
-               $hashes[] = $message->getId();
+                $hashes[] = $message->getId();
 
                 $this->logger->info('Sent notification using ' . $this->config->getNotificationService());
             } catch (RequestException $err) {

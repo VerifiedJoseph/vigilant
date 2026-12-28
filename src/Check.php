@@ -140,12 +140,14 @@ final class Check
 
     /**
      * Cache item hash IDs of successfully sent messages
-     * @param array<int, null|string> $hashes 
+     * @param array<int, null|string> $hashes
      */
     public function cacheHashes(array $hashes): void
     {
         foreach ($hashes as $hash) {
-            if ($hash === null) continue;
+            if ($hash === null) {
+                continue;
+            }
 
             $this->cache->addItem($hash);
         }
