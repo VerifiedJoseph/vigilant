@@ -207,7 +207,7 @@ class CheckTest extends TestCase
     }
 
     /**
-     * Test `check()` when fetching a feed failed 
+     * Test `check()` when fetching a feed failed
      */
     public function testCheckFetchError(): void
     {
