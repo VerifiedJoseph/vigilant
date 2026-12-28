@@ -2,7 +2,6 @@
     "require": {
         "php": "^8.3",
         "ext-mbstring": "*",
-        "ext-xml": "*",
         "symfony/yaml": "^7.1.1",
         "guzzlehttp/guzzle": "^7.4.5",
         "php-feed-io/feed-io": "^6.1"
