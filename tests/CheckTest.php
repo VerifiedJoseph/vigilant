@@ -211,6 +211,7 @@ class CheckTest extends TestCase
 
         $cacheData = $this->getCacheData(sha1($this->feed['url']));
         $this->assertContains($messages[0]->getId(), $cacheData['items']);
+        $this->assertNotContains(null, $cacheData['items']);
     }
 
     /**
@@ -329,6 +330,11 @@ class CheckTest extends TestCase
         file_put_contents(mockfs::getUrl('/' . $filename), json_encode($data));
     }
 
+    /**
+     * Return cache file from mock file system
+     * @param string $filename
+     * @return array<string, mixed>
+     */
     private function getCacheData(string $filename): array
     {
         $json = file_get_contents(mockfs::getUrl('/' . $filename));
