@@ -7,6 +7,7 @@ namespace Vigilant;
 class Message
 {
     private ?string $prefix = null;
+    private ?string $id = null;
     private string $title;
     private string $body;
     private string $url;
@@ -23,6 +24,7 @@ class Message
      * @param ?int $truncateLength Number of characters to truncate message to.
      */
     public function __construct(
+        ?string $id,
         string $title,
         string $body,
         string $url = '',
@@ -30,6 +32,7 @@ class Message
         bool $truncate = false,
         ?int $truncateLength = null
     ) {
+        $this->id = $id;
         $this->title = $title;
         $this->body = $body;
         $this->url = $url;
@@ -39,6 +42,15 @@ class Message
         if (is_null($truncateLength) === false && 0 < $truncateLength) {
             $this->truncateLength = $truncateLength;
         }
+    }
+
+    /**
+     * Returns message id
+     * @return string|null
+     */
+    public function getId(): ?string
+    {
+        return $this->id;
     }
 
     /**

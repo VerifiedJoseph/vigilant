@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
 use MockFileSystem\MockFileSystem as mockfs;
 use Vigilant\Check;
+use Vigilant\Cache;
 use Vigilant\Feed\Details;
 use Vigilant\Config;
 use Vigilant\Logger;
@@ -176,6 +177,44 @@ class CheckTest extends TestCase
     }
 
     /**
+     * Test `cacheHashes()`
+     */
+    public function testCacheHashes(): void
+    {
+        $this->createCacheFIle(sha1($this->feed['url']), $this->cache);
+
+        $mock = new GuzzleHttp\Handler\MockHandler([
+            new GuzzleHttp\Psr7\Response(200, body: (string) file_get_contents('tests/files/rss-feed.xml'))
+        ]);
+        $fetch = new Request(
+            self::$config->getUserAgent(),
+            new \GuzzleHttp\Client([
+                'handler' => GuzzleHttp\HandlerStack::create($mock)
+            ])
+        );
+
+        $details = new Details($this->feed);
+        $check = new check($details, $fetch, self::$config, self::$logger);
+
+        $this->expectOutputRegex('/Found 1 new item\(s\)/');
+
+        $check->check();
+        $messages = $check->getMessages();
+
+        $check->cacheHashes([$messages[0]->getId(), null]);
+
+        $reflection = new ReflectionClass($check);
+        $cache = $reflection->getProperty('cache')->getValue($check);
+
+        $this->assertContains($messages[0]->getId(), $cache->getItems());
+        $this->assertNotContains(null, $cache->getItems());
+
+        $cacheData = $this->getCacheData(sha1($this->feed['url']));
+        $this->assertContains($messages[0]->getId(), $cacheData['items']);
+        $this->assertNotContains(null, $cacheData['items']);
+    }
+
+    /**
      * Test `check()` with a feed that has `title_override` configured in its feed.yaml entry
      */
     public function testCheckWithTitleOverrideConfigured(): void
@@ -289,5 +328,16 @@ class CheckTest extends TestCase
     private function createCacheFIle(string $filename, array $data): void
     {
         file_put_contents(mockfs::getUrl('/' . $filename), json_encode($data));
+    }
+
+    /**
+     * Return cache file from mock file system
+     * @param string $filename
+     * @return array<string, mixed>
+     */
+    private function getCacheData(string $filename): array
+    {
+        $json = (string) file_get_contents(mockfs::getUrl('/' . $filename));
+        return json_decode($json, associative: true);
     }
 }

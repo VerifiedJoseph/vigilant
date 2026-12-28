@@ -46,9 +46,12 @@ class Notify
     /**
      * Send messages
      * @param array<int, Message> $messages
+     * @return array<int, string|null> Hashes Ids of successfully sent messages
      */
-    public function send(array $messages): void
+    public function send(array $messages): array
     {
+        $hashes = [];
+
         foreach ($messages as $message) {
             try {
                 $payload = $this->payload->get($message);
@@ -59,12 +62,16 @@ class Notify
                     $this->createHeaders()
                 );
 
+                $hashes[] = $message->getId();
+
                 $this->logger->info('Sent notification using ' . $this->config->getNotificationService());
             } catch (RequestException $err) {
                 $this->logger->error($err->getMessage());
                 $this->logger->info('Sending notification failed');
             }
         }
+
+        return $hashes;
     }
 
     /**

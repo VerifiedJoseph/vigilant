@@ -39,7 +39,13 @@ class NotifyTest extends TestCase
         $this->expectOutputRegex('/Sent notification using ntfy/');
 
         $config = $this->createConfigStub();
-        $messages = [new Message('Hello World', 'Hello??')];
+
+        $hashId = '0a4d55a8d778e5022fab701977c5d840bbc486d0';
+        $messages = [new Message(
+            $hashId,
+            'Hello World',
+            'Hello??'
+        )];
 
         $notify = new notify(
             new Details($this->feed),
@@ -47,7 +53,9 @@ class NotifyTest extends TestCase
             new Logger('UTC')
         );
 
-        $notify->send($messages);
+        $hashIds = $notify->send($messages);
+
+        $this->assertEquals([$hashId], $hashIds);
     }
 
     public function testSendFailure(): void
@@ -55,7 +63,7 @@ class NotifyTest extends TestCase
         $this->expectOutputRegex('/Request failed/');
 
         $config = $this->createConfigStub();
-        $messages = [new Message('Hello World', 'Hello??')];
+        $messages = [new Message('1', 'Hello World', 'Hello??')];
 
         $notify = new notify(
             new Details($this->feed),
@@ -78,7 +86,9 @@ class NotifyTest extends TestCase
         $property = $reflection->getProperty('request');
         $property->setValue($notify, $request);
 
-        $notify->send($messages);
+        $hashIds = $notify->send($messages);
+
+        $this->assertEquals([], $hashIds);
     }
 
     private function createConfigStub(): Config&Stub

@@ -23,12 +23,14 @@ class MessageTest extends TestCase
 
     public function testClass(): void
     {
+        $hashId = '2aae6c35c94fcfb415dbe95f408b9ce91ee846ed';
         $title = 'Hello World';
         $body = self::$samples['default']['input'];
         $url = 'https://example.com/';
 
-        $message = new Message($title, $body, $url);
+        $message = new Message($hashId, $title, $body, $url);
 
+        $this->assertEquals($hashId, $message->getId());
         $this->assertEquals($title, $message->getTitle());
         $this->assertEquals($body, $message->getBody());
         $this->assertEquals($url, $message->getUrl());
@@ -46,7 +48,7 @@ class MessageTest extends TestCase
 
         $fullTitle = $prefix . ' ' . $title;
 
-        $message = new Message($title, $body, $url, $prefix);
+        $message = new Message(null, $title, $body, $url, $prefix);
 
         $this->assertEquals($fullTitle, $message->getTitle());
     }
@@ -57,6 +59,7 @@ class MessageTest extends TestCase
     public function testTruncation(): void
     {
         $message = new Message(
+            null,
             title: '',
             body: self::$samples['default']['input'],
             truncate: true
@@ -73,6 +76,7 @@ class MessageTest extends TestCase
         $body = self::$samples['default']['input'];
 
         $message = new Message(
+            null,
             title: '',
             body: $body,
             truncate: false
@@ -87,6 +91,7 @@ class MessageTest extends TestCase
     public function testCustomLengthTruncation(): void
     {
         $message = new Message(
+            null,
             title: '',
             body: self::$samples['custom']['input'],
             truncate: true,
@@ -102,6 +107,7 @@ class MessageTest extends TestCase
     public function testTruncationWithTruncationLengthZero(): void
     {
         $message = new Message(
+            null,
             title: '',
             body: 'Hello World',
             truncate: true,
@@ -117,6 +123,7 @@ class MessageTest extends TestCase
     public function testTruncationWithTextShorterThatTruncationLength(): void
     {
         $message = new Message(
+            null,
             title: '',
             body: self::$samples['short']['input'],
             truncate: true,
@@ -132,6 +139,7 @@ class MessageTest extends TestCase
     public function testTruncationWithTextGreaterThanFallbackTruncationLength(): void
     {
         $message = new Message(
+            null,
             title: '',
             body: self::$samples['long']['input'],
         );
