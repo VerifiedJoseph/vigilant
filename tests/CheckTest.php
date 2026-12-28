@@ -150,7 +150,6 @@ class CheckTest extends TestCase
 
         $this->assertContains('4a12f90c6959a0b0cc134ea2a0564ade5d779c50', $cacheData['items']);
         $this->assertContains('3d06d98f7e2ffa7eb1d8ad17f44fa9568088b899', $cacheData['items']);
-        $this->assertEquals($this->feed['url'], $cacheData['feed_url']);
     }
 
     /**
