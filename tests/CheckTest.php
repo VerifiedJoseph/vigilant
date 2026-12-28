@@ -13,6 +13,7 @@ use Vigilant\Config;
 use Vigilant\Logger;
 use Vigilant\Request;
 use GuzzleHttp;
+use ReflectionClass;
 
 #[CoversClass(Check::class)]
 #[UsesClass(Details::class)]
@@ -203,6 +204,42 @@ class CheckTest extends TestCase
         $messages = $check->getMessages();
 
         $this->assertEquals($feed['title_override'], $messages[0]->getTitle());
+    }
+
+    /**
+     * Test `check()` when fetching a feed failed 
+     */
+    public function testCheckFetchError(): void
+    {
+        $this->createCacheFIle(sha1($this->feed['url']), $this->cache);
+
+        $mock = new GuzzleHttp\Handler\MockHandler([
+            new GuzzleHttp\Psr7\Response(404),
+        ]);
+        $fetch = new Request(
+            self::$config->getUserAgent(),
+            new \GuzzleHttp\Client([
+                'handler' => GuzzleHttp\HandlerStack::create($mock)
+            ])
+        );
+
+        $details = new Details($this->feed);
+        $check = new check($details, $fetch, self::$config, self::$logger);
+
+        $this->expectOutputRegex('/Failed to fetch/');
+
+        $check->check();
+        $messages = $check->getMessages();
+
+        $reflection = new ReflectionClass($check);
+        $this->assertTrue($reflection->getProperty('checkError')->getValue($check));
+
+        $this->assertCount(1, $messages);
+        $this->assertEquals('[Vigilant] Error when fetching Example', $messages[0]->getTitle());
+        $this->assertEquals(
+            'Failed to fetch: https://www.example.com/feed.rss (404 Not Found)',
+            $messages[0]->getBody()
+        );
     }
 
     /**
