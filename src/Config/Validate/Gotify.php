@@ -17,7 +17,7 @@ class Gotify extends AbstractValidator
     public function url(): void
     {
         if ($this->hasEnv('NOTIFICATION_GOTIFY_URL') === false) {
-            throw new ConfigException('No gotify URL given [NOTIFICATION_GOTIFY_URL]');
+            throw new ConfigException('No gotify URL given [VIGILANT_NOTIFICATION_GOTIFY_URL]');
         }
 
         $this->config['notification_gotify_url'] = $this->getEnv('NOTIFICATION_GOTIFY_URL');
