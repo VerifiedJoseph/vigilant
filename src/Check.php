@@ -110,6 +110,7 @@ final class Check
         } catch (RequestException $err) {
             $this->logger->error($err->getMessage());
 
+            $this->checkError = true;
             $this->cache->increaseErrorCount();
 
             if ($this->cache->getErrorCount() >= 4) {
