@@ -39,8 +39,7 @@ class ServiceConfigTest extends TestCase
     private array $ntfyConfigValues = [
         'server' => 'https://ntfy.example.com/',
         'topic' => '',
-        'priority' => 0,
-        'token' => null
+        'priority' => 0
     ];
 
    /**
