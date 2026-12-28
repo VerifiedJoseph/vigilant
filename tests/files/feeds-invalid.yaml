@@ -234,7 +234,7 @@ feeds:
       truncate: string
 
   noTruncateLengthValue:
-    exception: No truncate length given
+    exception: "No truncate length given for feed: Example.com Feed"
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
