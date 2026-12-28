@@ -235,7 +235,7 @@ class CheckTest extends TestCase
     }
 
     /**
-     * Test `check()` when fetching a feed has repeatedly failed (4 times over different check) 
+     * Test `check()` when fetching a feed has repeatedly failed (4 times over different check)
      * triggering a message notifying the user of the failures.
      */
     public function testCheckFetchErrorMessage(): void
@@ -259,7 +259,7 @@ class CheckTest extends TestCase
 
         $this->expectOutputRegex('/Failed to fetch/');
 
-        for ($i=1; $i < 5; $i++) { 
+        for ($i = 1; $i < 5; $i++) {
             $check = new check(
                 $details,
                 $fetch,
