@@ -187,7 +187,9 @@ final class Check
                     );
                 }
 
-                //$this->cache->addItem($hash);
+                if ($this->cache->isFirstCheck() === true) {
+                    $this->cache->addItem($hash);
+                }
             }
         }
 
