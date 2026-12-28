@@ -235,7 +235,7 @@ class CheckTest extends TestCase
     }
 
     /**
-     * Test `check()` when fetching a feed has repeatedly failed (4 times over different check)
+     * Test `check()` when fetching a feed has repeatedly failed (4 times over different checks)
      * triggering a message notifying the user of the failures.
      */
     public function testCheckFetchErrorMessage(): void
