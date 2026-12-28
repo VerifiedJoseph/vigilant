@@ -337,7 +337,7 @@ class CheckTest extends TestCase
      */
     private function getCacheData(string $filename): array
     {
-        $json = file_get_contents(mockfs::getUrl('/' . $filename));
+        $json = (string) file_get_contents(mockfs::getUrl('/' . $filename));
         return json_decode($json, associative: true);
     }
 }
