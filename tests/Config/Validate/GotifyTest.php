@@ -46,7 +46,7 @@ class GotifyTest extends TestCase
     public function testNoUrl(): void
     {
         $this->expectException(ConfigException::class);
-        $this->expectExceptionMessage('No gotify URL given');
+        $this->expectExceptionMessage('No gotify URL given [VIGILANT_NOTIFICATION_GOTIFY_URL]');
 
         $validate = new Validate(self::$defaults);
         $validate->url();

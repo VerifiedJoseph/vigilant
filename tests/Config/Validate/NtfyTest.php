@@ -72,7 +72,7 @@ class NtfyTest extends TestCase
     public function testPriorityNotNumber(): void
     {
         $this->expectException(ConfigException::class);
-        $this->expectExceptionMessage('Ntfy priority value is not a number');
+        $this->expectExceptionMessage('Ntfy priority value is not a number [VIGILANT_NOTIFICATION_NTFY_PRIORITY]');
 
         putenv('VIGILANT_NOTIFICATION_NTFY_PRIORITY=hello');
 
