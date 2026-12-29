@@ -6,6 +6,7 @@ namespace Tests;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Vigilant\ActiveHours;
 use Vigilant\Logger;
 use DateTime;
@@ -18,6 +19,18 @@ class ActiveHoursTest extends TestCase
     private static Logger $logger;
     private static string $timezone = 'UTC';
     private string $formatRegex = '/[0-9]{4}+\-[0-9]{2}+\-[0-9]{2}+ [0-9]{2}+\:[0-9]{2}+\:[0-9]{2}+ UTC/';
+
+    /** @return array<int, array{string, bool}> */
+    public static function overnightDataProvider(): array
+    {
+        return [
+            ['21:59', false],
+            ['22:00', true],
+            ['00:00', true],
+            ['06:00', true],
+            ['06:01', false],
+        ];
+    }
 
     public static function setUpBeforeClass(): void
     {
@@ -84,5 +97,19 @@ class ActiveHoursTest extends TestCase
             $this->formatRegex,
             $activeHours->getEndTime()
         );
+    }
+
+    #[DataProvider('overnightDataProvider')]
+    public function testOvernightWindow(string $time, bool $expected): void
+    {
+        $activeHours = new ActiveHours(
+            new DateTime($time, new DateTimeZone(self::$timezone)),
+            '22:00',
+            '06:00',
+            self::$timezone,
+            self::$logger
+        );
+
+        $this->assertSame($expected, $activeHours->isEnabled());
     }
 }
