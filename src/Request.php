@@ -13,6 +13,12 @@ class Request
 {
     protected \GuzzleHttp\Client $httpClient;
 
+    /** @var array<string, int> httpOptions HTTP options */
+    private array $httpOptions = [
+        'connect_timeout' => 10,
+        'timeout' => 30,
+    ];
+
     /** @var array<string, string> $headers HTTP headers */
     protected array $headers = [
         'Accept' => '*/*'
@@ -27,7 +33,7 @@ class Request
         $this->headers['User-Agent'] = $userAgent;
 
         if ($httpClient === null) {
-            $this->httpClient = new \GuzzleHttp\Client(['headers' => $this->headers]);
+            $this->httpClient = new \GuzzleHttp\Client([...$this->httpOptions, 'headers' => $this->headers]);
         } else {
             $this->httpClient = $httpClient;
         }
@@ -52,7 +58,7 @@ class Request
                 $headers['User-Agent'] = $useragent;
 
                 $client = new \FeedIo\Adapter\Http\Client(
-                    new \GuzzleHttp\Client(['headers' => $headers])
+                    new \GuzzleHttp\Client([...$this->httpOptions, 'headers' => $headers])
                 );
             }
 
