@@ -379,52 +379,33 @@ final class Validate
                 ));
             }
 
-            if (array_key_exists('start_time', $this->details['active_hours']) === false) {
-                throw new FeedsException(sprintf(
-                    'No active hours start time given for feed: %s',
-                    $this->details['name']
-                ));
-            }
+            foreach (['start_time', 'end_time'] as $key) {
+                if (array_key_exists($key, $this->details['active_hours']) === false) {
+                    throw new FeedsException(sprintf(
+                        'No active hours %s given for feed: %s',
+                        $key,
+                        $this->details['name']
+                    ));
+                }
 
-            if (array_key_exists('end_time', $this->details['active_hours']) === false) {
-                throw new FeedsException(sprintf(
-                    'No active hours end time given for feed: %s',
-                    $this->details['name']
-                ));
-            }
+                if (
+                    $this->details['active_hours'][$key] === null ||
+                    $this->details['active_hours'][$key] === ''
+                ) {
+                    throw new FeedsException(sprintf(
+                        'Empty active hours %s given for feed: %s',
+                        $key,
+                        $this->details['name']
+                    ));
+                }
 
-            if (
-                $this->details['active_hours']['start_time'] === null ||
-                $this->details['active_hours']['start_time'] === ''
-            ) {
-                throw new FeedsException(sprintf(
-                    'Empty active hours start time given for feed: %s',
-                    $this->details['name']
-                ));
-            }
-
-            if (
-                $this->details['active_hours']['end_time'] === null ||
-                $this->details['active_hours']['end_time'] === ''
-            ) {
-                throw new FeedsException(sprintf(
-                    'Empty active hours end time given for feed: %s',
-                    $this->details['name']
-                ));
-            }
-
-            if (Time::isValid($this->details['active_hours']['start_time']) === false) {
-                throw new FeedsException(sprintf(
-                    'Invalid active hours start time given for feed: %s',
-                    $this->details['name']
-                ));
-            }
-
-            if (Time::isValid($this->details['active_hours']['end_time']) === false) {
-                throw new FeedsException(sprintf(
-                    'Invalid active hours end time given for feed: %s',
-                    $this->details['name']
-                ));
+                if (Time::isValid($this->details['active_hours'][$key]) === false) {
+                    throw new FeedsException(sprintf(
+                        'Invalid active hours %s given for feed: %s',
+                        $key,
+                        $this->details['name']
+                    ));
+                }
             }
 
             $start = new DateTime($this->details['active_hours']['start_time']);

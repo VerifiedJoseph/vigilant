@@ -150,15 +150,23 @@ feeds:
       ntfy_token:
 
   noActiveHoursOptions:
-    exception: Required active hours options not given
+    exception: Malformed active hours given
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
       interval: 300
       active_hours:
 
+  activeHoursNoAnArray:
+    exception: Malformed active hours given
+    data:
+      name: Example.com Feed
+      url: https://www.example.com/feed.rss
+      interval: 300
+      active_hours: string
+
   noActiveHoursStartTime:
-    exception: No active hours start time given
+    exception: No active hours start_time given
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
@@ -167,7 +175,7 @@ feeds:
         test: Hello World
 
   noActiveHoursEndTime:
-    exception: No active hours end time given
+    exception: No active hours end_time given
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
@@ -176,7 +184,7 @@ feeds:
         start_time: 22:00
 
   emptyActiveHoursStartTime:
-    exception: Empty active hours start time given
+    exception: Empty active hours start_time given
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
@@ -186,7 +194,7 @@ feeds:
         end_time: 22:00
 
   emptyActiveHoursEndTime:
-    exception: Empty active hours end time given
+    exception: Empty active hours end_time given
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
@@ -196,7 +204,7 @@ feeds:
         end_time:
 
   invalidActiveHoursStartTime:
-    exception: Invalid active hours start time given
+    exception: Invalid active hours start_time given
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
@@ -206,7 +214,7 @@ feeds:
         end_time: 21:00
 
   invalidActiveHoursEndTime:
-    exception: Invalid active hours end time given
+    exception: Invalid active hours end_time given
     data:
       name: Example.com Feed
       url: https://www.example.com/feed.rss
