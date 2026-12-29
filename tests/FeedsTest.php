@@ -123,6 +123,7 @@ class FeedsTest extends TestCase
     public function testDuplicateFeedUrls(): void
     {
         $config = $this->createStub(Config::class);
+        $config->method('getTimezone')->willReturn('UTC');
         $config->method('getFeedsPath')->willReturn(
             self::getSamplePath('feeds-duplicate-feed-urls.yaml')
         );
