@@ -51,7 +51,7 @@ feeds:
 
 #### Tokens and server URLs
 
-To prevent global tokens being sent to another server, a feed must set its own token when its server URL has a different origin from the global URL.
+To prevent global tokens being sent to another notification server, a feed must set its own token when its server URL has a different origin from the global URL.
 
 - **Gotify:** set `gotify_token` whenever `gotify_url` has a different origin.
 - **Ntfy:** set `ntfy_token` when `ntfy_url` has a different origin and a
