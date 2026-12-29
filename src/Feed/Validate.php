@@ -207,6 +207,10 @@ final class Validate
 
             $this->details['truncate_length'] = $length;
         }
+
+        if ($this->details['truncate'] !== true) {
+            unset($this->details['truncate_length']);
+        }
     }
 
     /**
