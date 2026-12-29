@@ -30,8 +30,8 @@ class ValidateTest extends TestCase
         $data = [];
         $yaml = Yaml::parse(self::loadSample('feeds-invalid.yaml'));
 
-        foreach ($yaml['feeds'] as $item) {
-            $data[] = [
+        foreach ($yaml['feeds'] as $key => $item) {
+            $data[$key] = [
                 $item['data'], $item['exception']
             ];
         }
