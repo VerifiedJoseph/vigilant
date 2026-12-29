@@ -115,7 +115,7 @@ class ValidateTest extends TestCase
 
         $this->expectException(FeedsException::class);
         $this->expectExceptionMessage(
-            'Override gotify_url with a different server URL that global config needs own gotify_token'
+            'Override gotify_url with a different server URL than global config needs own gotify_token'
         );
 
         $feed = [
@@ -141,7 +141,7 @@ class ValidateTest extends TestCase
 
         $this->expectException(FeedsException::class);
         $this->expectExceptionMessage(
-            'Override ntfy_url with a different server URL that global config needs own ntfy_token'
+            'Override ntfy_url with a different server URL than global config needs own ntfy_token'
         );
 
         $feed = [

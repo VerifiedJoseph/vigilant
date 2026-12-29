@@ -440,9 +440,9 @@ final class Validate
 
     /**
      * Prevent feed level notification service URL overrides from using a global token
-     * if the URL is different.
+     * if the URL is different by throwing `FeedsException`
      *
-     * @throws FeedsException if given active hours are malformed
+     * @throws FeedsException
      */
     private function crossOriginAuthToken(): void
     {
@@ -463,7 +463,7 @@ final class Validate
 
         if ($this->getOrigin($url) !== $this->getOrigin($globalUrl)) {
             throw new FeedsException(sprintf(
-                'Override %s_url with a different server URL that global config needs own %s_token for feed: %s',
+                'Override %s_url with a different server URL than global config needs own %s_token for feed: %s',
                 $service,
                 $service,
                 $this->details['name']
