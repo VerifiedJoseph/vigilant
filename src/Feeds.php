@@ -89,7 +89,7 @@ final class Feeds
     {
         $this->logger->debug('Validating feeds.yaml');
 
-        if (array_key_exists('feeds', $feeds) === false) {
+        if (array_key_exists('feeds', $feeds) === false || is_array($feeds['feeds']) === false) {
             throw new FeedsException('No feeds in feeds.yaml');
         }
 
