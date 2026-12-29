@@ -121,6 +121,8 @@ final class Validate
                 $this->details['name']
             ));
         }
+
+        $this->details['interval'] = (int) $this->details['interval'];
     }
 
     /**
@@ -135,7 +137,7 @@ final class Validate
                 throw new FeedsException(sprintf('Empty title override given for feed: %s', $this->details['name']));
             }
 
-            $this->details['title_override'] = $this->details['title_override'];
+            $this->details['title_override'] = (string) $this->details['title_override'];
         }
     }
 
@@ -202,6 +204,8 @@ final class Validate
                     $this->details['name']
                 ));
             }
+
+            $this->details['truncate_length'] = $length;
         }
     }
 
@@ -233,6 +237,8 @@ final class Validate
             if ($this->details['gotify_token'] === null || $this->details['gotify_token'] === '') {
                 throw new FeedsException(sprintf('Empty Gotify token given for feed: %s', $this->details['name']));
             }
+
+            $this->details['gotify_token'] = (string) $this->details['gotify_token'];
         }
     }
 
@@ -256,6 +262,8 @@ final class Validate
                     sprintf('Non-integer Gotify priority given for feed: %s', $this->details['name'])
                 );
             }
+
+            $this->details['gotify_priority'] = (int) $this->details['gotify_priority'];
         }
     }
 
@@ -287,6 +295,8 @@ final class Validate
             if ($this->details['ntfy_topic'] === null || $this->details['ntfy_topic'] === '') {
                 throw new FeedsException(sprintf('Empty Ntfy topic given for feed: %s', $this->details['name']));
             }
+
+            $this->details['ntfy_topic'] = (string) $this->details['ntfy_topic'];
         }
     }
 
@@ -301,6 +311,8 @@ final class Validate
             if ($this->details['ntfy_token'] === null || $this->details['ntfy_token'] === '') {
                 throw new FeedsException(sprintf('Empty Ntfy token given for feed: %s', $this->details['name']));
             }
+
+            $this->details['ntfy_token'] = (string) $this->details['ntfy_token'];
         }
     }
 
@@ -322,6 +334,8 @@ final class Validate
                     sprintf('Non-integer Ntfy priority given for feed: %s', $this->details['name'])
                 );
             }
+
+            $this->details['ntfy_priority'] = (int) $this->details['ntfy_priority'];
         }
     }
 
