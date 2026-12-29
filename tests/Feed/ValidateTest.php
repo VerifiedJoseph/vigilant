@@ -120,7 +120,7 @@ class ValidateTest extends TestCase
 
         $feed = [
             'name' => 'Hello World',
-            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'url' => 'https://example.com/feed',
             'interval' => 300,
             'gotify_url' => 'https://gotify.example.net',
         ];
@@ -131,7 +131,7 @@ class ValidateTest extends TestCase
     /**
      * Test `crossOriginToken()` with different ntfy Url and global auth token
      */
-    public function testCrossOriginTokenWithDifferentNtfyUrlOne(): void
+    public function testCrossOriginWithDifferentNtfyUrlAndGlobalToken(): void
     {
         $config = self::createStub(Config::class);
         $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
@@ -146,7 +146,7 @@ class ValidateTest extends TestCase
 
         $feed = [
             'name' => 'Hello World',
-            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'url' => 'https://example.com/feed',
             'interval' => 300,
             'ntfy_url' => 'https://ntfy.example.net',
         ];
@@ -155,9 +155,33 @@ class ValidateTest extends TestCase
     }
 
     /**
-     * Test `crossOriginToken()` with different Ntfy Url and no global auth token
+     * Test `crossOriginAuthToken()` with a different ntfy URL and the feed's own token
+    */
+    public function testCrossOriginTokenWithDifferentNtfyUrlAndOwnToken(): void
+    {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+        $config->method('getNotificationService')->willReturn('ntfy');
+        $config->method('getNtfyUrl')->willReturn('https://ntfy.example.com');
+        $config->method('getNtfyToken')->willReturn('global-token');
+
+        $feed = [
+            'name' => 'Hello World',
+            'url' => 'https://www.example.com/feed.rss',
+            'interval' => 300,
+            'ntfy_url' => 'https://ntfy.example.net',
+            'ntfy_token' => 'feed-token',
+        ];
+
+        $validate = new Validate($feed, $config);
+
+        $this->assertSame('feed-token', $validate->get()['ntfy_token']);
+    }
+
+    /**
+     * Test `crossOriginToken()` with different Ntfy URL and no global token
      */
-    public function testCrossOriginTokenWithDifferentNtfyUrlTwo(): void
+    public function testCrossOriginTokenWithDifferentNtfyUrl(): void
     {
         $config = self::createStub(Config::class);
         $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
@@ -168,7 +192,7 @@ class ValidateTest extends TestCase
 
         $feed = [
             'name' => 'Hello World',
-            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'url' => 'https://example.com/feed',
             'interval' => 300,
             'ntfy_url' => 'https://ntfy.example.net',
         ];
@@ -179,22 +203,46 @@ class ValidateTest extends TestCase
     /**
      * Test `crossOriginToken()` with same URL and token in both feed and global configs
      */
-    public function testCrossOriginTokenWithDifferentNtfyUrlThree(): void
+    public function testCrossOriginTokenWithSameURLAndTokenInBoth(): void
     {
         $config = self::createStub(Config::class);
         $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
         $config->method('getNotificationService')->willReturn('ntfy');
         $config->method('getNtfyUrl')->willReturn('https://ntfy.example.com');
-        $config->method('getNtfyToken')->willReturn('7ZHeHM3awd45rn9W');
+        $config->method('getNtfyToken')->willReturn('global-token');
 
         $this->expectNotToPerformAssertions();
 
         $feed = [
             'name' => 'Hello World',
-            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'url' => 'https://example.com/feed',
             'interval' => 300,
             'ntfy_url' => 'https://ntfy.example.com',
-            'nfty_token' => '7ZHeHM3awd45rn9W'
+            'ntfy_token' => 'global-token'
+        ];
+
+        new Validate($feed, $config);
+    }
+
+    /**
+     * Test `crossOriginToken()` with different URL and same token in both feed and global configs
+     */
+    public function testCrossOriginTokenWithDifferentNtfyURLAndSameToken(): void
+    {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+        $config->method('getNotificationService')->willReturn('ntfy');
+        $config->method('getNtfyUrl')->willReturn('https://ntfy.example.com');
+        $config->method('getNtfyToken')->willReturn('global-token');
+
+        $this->expectNotToPerformAssertions();
+
+        $feed = [
+            'name' => 'Hello World',
+            'url' => 'https://example.com/feed',
+            'interval' => 300,
+            'ntfy_url' => 'https://ntfy.example.net',
+            'ntfy_token' => 'global-token'
         ];
 
         new Validate($feed, $config);
