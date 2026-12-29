@@ -311,9 +311,9 @@ final class Validate
             if ($this->details['ntfy_token'] === null || $this->details['ntfy_token'] === '') {
                 throw new FeedsException(sprintf('Empty Ntfy token given for feed: %s', $this->details['name']));
             }
-        }
 
             $this->details['ntfy_token'] = (string) $this->details['ntfy_token'];
+        }
     }
 
     /**
