@@ -203,6 +203,25 @@ feeds:
         start_time: 06:00
         end_time:
 
+  activeHoursStartTimeNotString:
+    exception: Active hours start_time must be a string
+    data:
+      name: Example.com Feed
+      url: https://www.example.com/feed.rss
+      interval: 300
+      active_hours:
+        start_time: true
+
+  activeHoursEndTimeNotString:
+    exception: Active hours end_time must be a string
+    data:
+      name: Example.com Feed
+      url: https://www.example.com/feed.rss
+      interval: 300
+      active_hours:
+        start_time: 06:00
+        end_time: true
+
   invalidActiveHoursStartTime:
     exception: Invalid active hours start_time given
     data:

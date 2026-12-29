@@ -399,6 +399,14 @@ final class Validate
                     ));
                 }
 
+                if (is_string($this->details['active_hours'][$key]) === false) {
+                    throw new FeedsException(sprintf(
+                        'Active hours %s must be a string for feed: %s',
+                        $key,
+                        $this->details['name']
+                    ));
+                }
+            
                 if (Time::isValid($this->details['active_hours'][$key]) === false) {
                     throw new FeedsException(sprintf(
                         'Invalid active hours %s given for feed: %s',
