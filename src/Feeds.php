@@ -84,6 +84,7 @@ final class Feeds
      *
      * @param array<mixed> $feeds
      * @throws FeedsException if not feeds in feeds.yaml
+     * @throws FeedsException if a duplicate feed URL is found
      */
     private function validate(array $feeds): void
     {
@@ -93,8 +94,21 @@ final class Feeds
             throw new FeedsException('No feeds in feeds.yaml');
         }
 
+        $feedHashes = [];
         foreach ($feeds['feeds'] as $entry) {
-            $this->feeds[] = new Feed($entry, $this->config, $this->logger);
+            $feed = new Feed($entry, $this->config, $this->logger);
+            $hash = $feed->details->getHash();
+
+            if (in_array($hash, $feedHashes) === true) {
+                throw new FeedsException(sprintf(
+                    'Duplicate feed URL: %s (%s)',
+                    $feed->details->getUrl(),
+                    $feed->details->getName()
+                ));
+            }
+
+            $feedHashes[] = $hash;
+            $this->feeds[] = $feed;
         }
     }
 }

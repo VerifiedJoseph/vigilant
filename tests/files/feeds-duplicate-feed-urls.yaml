@@ -1,0 +1,9 @@
+feeds:
+    -
+     name: example.com
+     url: https://www.example.com/feed.rss
+     interval: 900
+    -
+     name: example.com (again)
+     url: https://www.example.com/feed.rss
+     interval: 900

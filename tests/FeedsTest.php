@@ -116,4 +116,21 @@ class FeedsTest extends TestCase
 
         new Feeds($config, self::$logger);
     }
+
+    /**
+     * Test Feeds class with file containing duplicate feed urls
+     */
+    public function testDuplicateFeedUrls(): void
+    {
+        $config = $this->createStub(Config::class);
+        $config->method('getTimezone')->willReturn('UTC');
+        $config->method('getFeedsPath')->willReturn(
+            self::getSamplePath('feeds-duplicate-feed-urls.yaml')
+        );
+
+        $this->expectException(AppException::class);
+        $this->expectExceptionMessage('Duplicate feed URL: https://www.example.com/feed.rss');
+
+        new Feeds($config, self::$logger);
+    }
 }
