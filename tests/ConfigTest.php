@@ -228,4 +228,19 @@ class ConfigTest extends TestCase
         $config = new Config();
         $this->assertEquals(Version::getCacheFormatVersion(), $config->getCacheFormatVersion());
     }
+
+    /**
+     * Test for checking feeds path after `validate()` has run with no VIGILANT_FEEDS_FILE set
+     */
+    public function testFeedsPathAfterValidate(): void
+    {
+        putenv('VIGILANT_NOTIFICATION_SERVICE=ntfy');
+        putenv('VIGILANT_NOTIFICATION_NTFY_URL=https://ntfy.example.com/');
+        putenv('VIGILANT_NOTIFICATION_NTFY_TOPIC=hello');
+
+        $config = new Config();
+        $config->validate();
+
+        $this->assertEquals(dirname(__DIR__) . '/feeds.yaml', $config->getFeedsPath());
+    }
 }
