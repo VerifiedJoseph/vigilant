@@ -137,7 +137,7 @@ class ServiceConfigTest extends TestCase
     }
 
     /**
-    * Test creating Ntfy service config with token from feed details that replaces the global one
+    * Test creating Ntfy service config with token from feed details replacing the global token
      */
     public function testCreatingNtfyWithFeedTokenReplacingGlobalToken(): void
     {
