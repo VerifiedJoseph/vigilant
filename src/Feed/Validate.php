@@ -439,9 +439,9 @@ final class Validate
     }
 
     /**
-     * Prevent feed level notification service URL overrides from using a global token 
+     * Prevent feed level notification service URL overrides from using a global token
      * if the URL is different.
-     * 
+     *
      * @throws FeedsException if given active hours are malformed
      */
     private function crossOriginAuthToken(): void
@@ -472,9 +472,9 @@ final class Validate
     }
 
     /**
-     * Returns URL as array containing http scheme, hostname and port 
-     * @param string $url 
-     * @return array 
+     * Returns URL origin as array containing scheme, hostname and port
+     * @param string $url
+     * @return array<int, mixed>
      */
     private function getOrigin(string $url): array
     {
@@ -483,5 +483,5 @@ final class Validate
             strtolower((string) parse_url($url, PHP_URL_HOST)),
             parse_url($url, PHP_URL_PORT),
         ];
-    } 
+    }
 }

@@ -105,7 +105,7 @@ class ValidateTest extends TestCase
     /**
      * Test `crossOriginToken()` with different gotify Url and global auth token
      */
-    public function testCrossOriginTokenWithDifferentGotifyUrl()
+    public function testCrossOriginTokenWithDifferentGotifyUrl(): void
     {
         $config = self::createStub(Config::class);
         $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
@@ -127,11 +127,11 @@ class ValidateTest extends TestCase
 
         new Validate($feed, $config);
     }
-    
+
     /**
      * Test `crossOriginToken()` with different ntfy Url and global auth token
      */
-    public function testCrossOriginTokenWithDifferentNtfyUrl_1()
+    public function testCrossOriginTokenWithDifferentNtfyUrlOne(): void
     {
         $config = self::createStub(Config::class);
         $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
@@ -157,7 +157,7 @@ class ValidateTest extends TestCase
     /**
      * Test `crossOriginToken()` with different Ntfy Url and no global auth token
      */
-    public function testCrossOriginTokenWithDifferentNtfyUrl_2()
+    public function testCrossOriginTokenWithDifferentNtfyUrlTwo(): void
     {
         $config = self::createStub(Config::class);
         $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
