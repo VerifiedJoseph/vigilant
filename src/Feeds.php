@@ -67,7 +67,13 @@ final class Feeds
         try {
             $this->logger->debug(sprintf('Loading feeds.yaml (%s)', $path));
 
-            return Yaml::parseFile($path);
+            $data = Yaml::parseFile($path);
+
+            if (is_array($data) === false) {
+                throw new FeedsException('No feeds in feeds.yaml');
+            }
+
+            return $data;
         } catch (ParseException $err) {
             throw new FeedsException($err->getMessage());
         }
@@ -83,7 +89,7 @@ final class Feeds
     {
         $this->logger->debug('Validating feeds.yaml');
 
-        if (array_key_exists('feeds', $feeds) === false || is_array($feeds['feeds']) === false) {
+        if (array_key_exists('feeds', $feeds) === false) {
             throw new FeedsException('No feeds in feeds.yaml');
         }
 
