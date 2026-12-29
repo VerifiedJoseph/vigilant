@@ -5,11 +5,17 @@ declare(strict_types=1);
 namespace Vigilant\Feed;
 
 use DateTime;
+use Vigilant\Config;
 use Vigilant\Helper\Time;
 use Vigilant\Exception\FeedsException;
 
 final class Validate
 {
+    /**
+     * @var Config Config class instance
+     */
+    private Config $config;
+
     /**
      * @var array<string, mixed> $details Feed details from feeds.yaml
      */
@@ -27,12 +33,14 @@ final class Validate
 
     /**
      * @param mixed $feed
-     * @param int $minCheckInterval Minimum feed check interval
+     * @param Config $config Config class instance
      *
      * @throws FeedsException if feed entry from YAML is not an array
      */
-    public function __construct(mixed $feed, int $minCheckInterval)
+    public function __construct(mixed $feed, Config $config)
     {
+        $this->config = $config;
+
         if (is_array($feed) === false) {
             throw new FeedsException('Malformed feed entry in feeds.yaml');
         }
@@ -41,7 +49,7 @@ final class Validate
 
         $this->name();
         $this->url();
-        $this->interval($minCheckInterval);
+        $this->interval();
         $this->titleOverride();
         $this->titlePrefix();
         $this->messageTruncation();
@@ -55,6 +63,7 @@ final class Validate
         $this->ntfyToken();
         $this->ntfyPriority();
 
+        $this->crossOriginAuthToken();
         $this->userAgent();
         $this->activeHours();
     }
@@ -99,13 +108,14 @@ final class Validate
     /**
      * Validate entry interval
      *
-     * @param int $minCheckInterval Minimum feed check interval
      * @throws FeedsException if interval is not given
      * @throws FeedsException if interval is not a integer
      * @throws FeedsException if interval is less than minimum allowed interval
      */
-    private function interval(int $minCheckInterval): void
+    private function interval(): void
     {
+        $minCheckInterval = $this->config->getMinCheckInterval();
+
         if ($this->details['interval'] === null || $this->details['interval'] === '') {
             throw new FeedsException(sprintf('No interval given for feed: %s', $this->details['name']));
         }
@@ -427,4 +437,51 @@ final class Validate
             }
         }
     }
+
+    /**
+     * Prevent feed level notification service URL overrides from using a global token 
+     * if the URL is different.
+     * 
+     * @throws FeedsException if given active hours are malformed
+     */
+    private function crossOriginAuthToken(): void
+    {
+        $service = $this->config->getNotificationService();
+        $url = $this->details[$service . '_url'] ?? null;
+
+        if ($url === null || isset($this->details[$service . '_token']) === true) {
+            return;
+        }
+
+        if ($service === 'gotify') {
+            $globalUrl = $this->config->getGotifyUrl();
+        } elseif ($this->config->getNtfyToken() !== null) {
+            $globalUrl = $this->config->getNtfyUrl();
+        } else {
+            return; // no global ntfy token
+        }
+
+        if ($this->getOrigin($url) !== $this->getOrigin($globalUrl)) {
+            throw new FeedsException(sprintf(
+                'Override %s_url with a different server URL that global config needs own %s_token for feed: %s',
+                $service,
+                $service,
+                $this->details['name']
+            ));
+        }
+    }
+
+    /**
+     * Returns URL as array containing http scheme, hostname and port 
+     * @param string $url 
+     * @return array 
+     */
+    private function getOrigin(string $url): array
+    {
+        return [
+            strtolower((string) parse_url($url, PHP_URL_SCHEME)),
+            strtolower((string) parse_url($url, PHP_URL_HOST)),
+            parse_url($url, PHP_URL_PORT),
+        ];
+    } 
 }
