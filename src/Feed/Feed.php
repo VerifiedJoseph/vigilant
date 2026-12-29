@@ -48,7 +48,7 @@ final class Feed
     {
         $validate = new Validate(
             $feed,
-            $this->config->getMinCheckInterval()
+            $this->config
         );
 
         $request = new Request($this->config->getUserAgent());

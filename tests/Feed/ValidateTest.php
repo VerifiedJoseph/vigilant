@@ -8,6 +8,7 @@ use Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Vigilant\Config;
 use Vigilant\Feed\Validate;
 use Vigilant\Exception\FeedsException;
 use Symfony\Component\Yaml\Yaml;
@@ -47,9 +48,8 @@ class ValidateTest extends TestCase
         $data = [];
         $yaml = Yaml::parse(self::loadSample('feeds.yaml'));
 
-
-        foreach ($yaml['feeds'] as $item) {
-            $data[] = [$item];
+        foreach ($yaml['feeds'] as $key => $item) {
+            $data[$key] = [$item];
         }
 
         return  $data;
@@ -63,7 +63,10 @@ class ValidateTest extends TestCase
     #[DataProvider('validFeedDataProvider')]
     public function testValidEntries(array $data): void
     {
-        $validate = new Validate($data, self::$minCheckInterval);
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+
+        $validate = new Validate($data, $config);
         $this->assertEquals($data, $validate->get());
     }
 
@@ -76,10 +79,13 @@ class ValidateTest extends TestCase
     #[DataProvider('invalidFeedDataProvider')]
     public function testInvalidFeedEntry(array $data, string $exception): void
     {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+
         $this->expectException(FeedsException::class);
         $this->expectExceptionMessage($exception);
 
-        new Validate($data, self::$minCheckInterval);
+        new Validate($data, $config);
     }
 
     /**
@@ -87,9 +93,86 @@ class ValidateTest extends TestCase
      */
     public function testMalformedFeedEntryFeedsException(): void
     {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+
         $this->expectException(FeedsException::class);
         $this->expectExceptionMessage('Malformed feed entry in feeds.yaml');
 
-        new Validate('', self::$minCheckInterval);
+        new Validate('', $config);
+    }
+
+    /**
+     * Test `crossOriginToken()` with different gotify Url and global auth token
+     */
+    public function testCrossOriginTokenWithDifferentGotifyUrl(): void
+    {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+        $config->method('getNotificationService')->willReturn('gotify');
+        $config->method('getGotifyUrl')->willReturn('https://gotify.example.com');
+        $config->method('getGotifyToken')->willReturn('7ZHeHM3awd45rn9W');
+
+        $this->expectException(FeedsException::class);
+        $this->expectExceptionMessage(
+            'Override gotify_url with a different server URL that global config needs own gotify_token'
+        );
+
+        $feed = [
+            'name' => 'Hello World',
+            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'interval' => 300,
+            'gotify_url' => 'https://gotify.example.net',
+        ];
+
+        new Validate($feed, $config);
+    }
+
+    /**
+     * Test `crossOriginToken()` with different ntfy Url and global auth token
+     */
+    public function testCrossOriginTokenWithDifferentNtfyUrlOne(): void
+    {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+        $config->method('getNotificationService')->willReturn('ntfy');
+        $config->method('getNtfyUrl')->willReturn('https://ntfy.example.com');
+        $config->method('getNtfyToken')->willReturn('7ZHeHM3awd45rn9W');
+
+        $this->expectException(FeedsException::class);
+        $this->expectExceptionMessage(
+            'Override ntfy_url with a different server URL that global config needs own ntfy_token'
+        );
+
+        $feed = [
+            'name' => 'Hello World',
+            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'interval' => 300,
+            'ntfy_url' => 'https://ntfy.example.net',
+        ];
+
+        new Validate($feed, $config);
+    }
+
+    /**
+     * Test `crossOriginToken()` with different Ntfy Url and no global auth token
+     */
+    public function testCrossOriginTokenWithDifferentNtfyUrlTwo(): void
+    {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+        $config->method('getNotificationService')->willReturn('ntfy');
+        $config->method('getNtfyUrl')->willReturn('https://ntfy.example.com');
+
+        $this->expectNotToPerformAssertions();
+
+        $feed = [
+            'name' => 'Hello World',
+            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'interval' => 300,
+            'ntfy_url' => 'https://ntfy.example.net',
+        ];
+
+        new Validate($feed, $config);
     }
 }
