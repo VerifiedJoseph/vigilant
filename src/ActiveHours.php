@@ -74,6 +74,14 @@ class ActiveHours
             $this->start = new DateTime($startTime, $this->timezone);
             $this->end = new DateTime($endTime, $this->timezone);
 
+            if ($this->end < $this->start) {
+                if ($this->now <= $this->end) {
+                    $this->start->modify('-1 day'); // Active hours window started yesterday
+                } else {
+                    $this->end->modify('+1 day'); // Active hours window ends tomorrow
+                }
+            }
+
             if ($this->now >= $this->start && $this->now <= $this->end) {
                 $this->enabled = true;
             }
