@@ -29,7 +29,7 @@ feeds:
 | Name              | Required | Type    | Description                                                                                        |
 | ----------------- | -------- | ------- | -------------------------------------------------------------------------------------------------- |
 | `name`            | **Yes**  | string  | Feed name                                                                                          |
-| `url`             | **Yes**  | string  | Feed URL                                                                                           |
+| `url`             | **Yes**  | string  | Feed URL. Must be unique within the feeds File.                                                    |
 | `interval`        | **Yes**  | integer | Interval between feed checks in seconds. Minimum value is `300` (5 minutes).                       |
 | `title_prefix`    | No       | string  | Text to prepend to notification titles.                                                            |
 | `title_override`  | No       | string  | Text to use as notification title, overrides value from feed.                        |
