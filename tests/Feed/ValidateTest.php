@@ -175,4 +175,28 @@ class ValidateTest extends TestCase
 
         new Validate($feed, $config);
     }
+
+    /**
+     * Test `crossOriginToken()` with same URL and token in both feed and global configs
+     */
+    public function testCrossOriginTokenWithDifferentNtfyUrlThree(): void
+    {
+        $config = self::createStub(Config::class);
+        $config->method('getMinCheckInterval')->willReturn(self::$minCheckInterval);
+        $config->method('getNotificationService')->willReturn('ntfy');
+        $config->method('getNtfyUrl')->willReturn('https://ntfy.example.com');
+        $config->method('getNtfyToken')->willReturn('7ZHeHM3awd45rn9W');
+
+        $this->expectNotToPerformAssertions();
+
+        $feed = [
+            'name' => 'Hello World',
+            'url' => 'http://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK',
+            'interval' => 300,
+            'ntfy_url' => 'https://ntfy.example.com',
+            'nfty_token' => '7ZHeHM3awd45rn9W'
+        ];
+
+        new Validate($feed, $config);
+    }
 }
