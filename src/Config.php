@@ -28,7 +28,6 @@ class Config
     /** @var array<string, int|string|false> $defaults Default values for config parameters */
     private array $defaults = [
         'logging_level' => 1,
-        'feeds_file' => 'feeds.yaml',
         'notification_gotify_priority' => 4,
         'notification_ntfy_priority' => 3,
     ];
@@ -39,6 +38,7 @@ class Config
     public function __construct()
     {
         $defaults = $this->defaults;
+        $defaults['feeds_file'] = dirname(__DIR__) . '/feeds.yaml';
         $defaults['user_agent'] = UserAgent::getDefault();
 
         $this->validate = new Validator($defaults);
@@ -47,7 +47,6 @@ class Config
 
         $this->config = $defaults;
         $this->config['timezone'] = date_default_timezone_get();
-        $this->config['feeds_file'] = dirname(__DIR__) . '/feeds.yaml';
     }
 
     /**
