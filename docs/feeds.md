@@ -2,7 +2,7 @@
 
 A YAML file named `feeds.yaml` is used to configure the RSS, ATOM and JSON feeds that Vigilant should monitor. An [example file](https://github.com/VerifiedJoseph/vigilant/blob/main/feeds.example.yaml) is available.
 
-By default Vigilant looks for a `feeds.yaml` file in the project's main folder, this behavior can be overridden with an [environment variable](environment-variables.md#feeds-file).
+By default Vigilant looks for a `feeds.yaml` file in the project's main folder, this behaviour can be overridden with an [environment variable](environment-variables.md#feeds-file).
 
 Each entry in the YAML file must have a name, URL and interval parameter.
 
@@ -72,5 +72,5 @@ Both parameters are required when configuring active hours.
 
 #### Limitations
 
-- The active hours window must start and end on the same day.
+- If the end time is earlier than the start time, the active hours window runs overnight. e.g. `22:00` to `06:00`.
 - Only 24-hour time formats are supported.
