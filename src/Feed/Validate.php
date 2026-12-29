@@ -406,7 +406,7 @@ final class Validate
                         $this->details['name']
                     ));
                 }
-            
+
                 if (Time::isValid($this->details['active_hours'][$key]) === false) {
                     throw new FeedsException(sprintf(
                         'Invalid active hours %s given for feed: %s',
