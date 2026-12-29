@@ -48,12 +48,12 @@ class FeedsTest extends TestCase
     }
 
     /**
-     * Test Feeds class with an empty file
+     * Test Feeds class with a file without feeds
      */
-    public function testNoFeedsExceptionWithEmptyFile(): void
+    public function testNoFeedsException(): void
     {
         $config = $this->createStub(Config::class);
-        $config->method('getFeedsPath')->willReturn(self::getSamplePath('feeds-empty-file.yaml'));
+        $config->method('getFeedsPath')->willReturn(self::getSamplePath('feeds-no-feeds.yaml'));
 
         $this->expectException(AppException::class);
         $this->expectExceptionMessage('No feeds in feeds.yaml');
@@ -62,12 +62,12 @@ class FeedsTest extends TestCase
     }
 
     /**
-     * Test Feeds class with a file without feeds
+     * Test Feeds class with an empty file
      */
-    public function testNoFeedsException(): void
+    public function testNoFeedsExceptionWithEmptyFile(): void
     {
         $config = $this->createStub(Config::class);
-        $config->method('getFeedsPath')->willReturn(self::getSamplePath('feeds-no-feeds.yaml'));
+        $config->method('getFeedsPath')->willReturn(self::getSamplePath('feeds-empty-file.yaml'));
 
         $this->expectException(AppException::class);
         $this->expectExceptionMessage('No feeds in feeds.yaml');
