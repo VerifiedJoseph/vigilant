@@ -42,12 +42,22 @@ feeds:
 | Name              | Required | Type    | Description                                                |
 | ----------------- | -------- | ------- | ----------------------------------------------------------------------------- |
 | `gotify_url`      | No       | string  | Gotify server URL. Overrides URL set with an environment variable.            |
-| `gotify_token`    | No       | string  | Gotify application token. Overrides token set with an environment variable.   |
+| `gotify_token`    | No*      | string  | Gotify application token. Overrides token set with an environment variable. See: [Tokens and server URLs](#tokens-and-server-urls). |
 | `gotify_priority` | No       | integer | Gotify message priority. Overrides default value and/or environment variable. |
 | `ntfy_url`        | No       | string  | Ntfy server URL. Overrides URL set with an environment variable.              |
 | `ntfy_topic`      | No       | string  | Ntfy topic. Overrides topic set with an environment variable.                 |
-| `ntfy_token`      | No       | string  | Ntfy access token. Overrides token set with an environment variable.          |
+| `ntfy_token`      | No*      | string  | Ntfy access token. Overrides token set with an environment variable. See: [Tokens and server URLs](#tokens-and-server-urls). |
 | `ntfy_priority`   | No       | integer | Ntfy message priority. Overrides default value and/or environment variable.   |
+
+#### Tokens and server URLs
+
+To prevent global tokens being sent to another notification server, a feed must set its own token when its server URL has a different origin from the global URL.
+
+- **Gotify:** set `gotify_token` whenever `gotify_url` has a different origin.
+- **Ntfy:** set `ntfy_token` when `ntfy_url` has a different origin and a
+  global ntfy token is configured.
+
+If a global ntfy token is configured, a feed cannot send notifications to a server with a different origin without a token.
 
 ### Active hours
 
