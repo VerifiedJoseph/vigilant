@@ -177,7 +177,7 @@ class ValidateTest extends TestCase
     }
 
     /**
-     * Test `crossOriginToken()` with same URL and token in both feed and global configs 
+     * Test `crossOriginToken()` with same URL and token in both feed and global configs
      */
     public function testCrossOriginTokenWithDifferentNtfyUrlThree(): void
     {
