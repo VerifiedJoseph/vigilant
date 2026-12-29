@@ -31,7 +31,7 @@ class ServiceConfigTest extends TestCase
     /** @var array<string, mixed> $gotifyConfigValues Config values use by `createConfigStubForGotify()` */
     private array $gotifyConfigValues = [
         'priority' => 0,
-        'token' => 'fake-token',
+        'token' => 'global-token',
         'server' => 'https://gotify.example.com/',
     ];
 
@@ -99,7 +99,7 @@ class ServiceConfigTest extends TestCase
         $serviceConfig = new ServiceConfig($config);
 
         $feed = $this->feed;
-        $feed['gotify_token'] = 'qwerty';
+        $feed['gotify_token'] = 'feed-token';
 
         $data = $serviceConfig->get(new Details($feed));
 
@@ -125,7 +125,7 @@ class ServiceConfigTest extends TestCase
     public function testCreatingNtfyWithTokenAuth(): void
     {
         $configValues = $this->ntfyConfigValues;
-        $configValues['token'] = 'a_ntfy_token';
+        $configValues['token'] = 'global-token';
 
         $config = $this->createConfigStubForNtfy();
         $config->method('getNtfyToken')->willReturn($configValues['token']);
@@ -134,6 +134,24 @@ class ServiceConfigTest extends TestCase
         $data = $serviceConfig->get(new Details($this->feed));
 
         $this->assertEquals($configValues['token'], $data['token']);
+    }
+
+    /**
+    * Test creating Ntfy service config with token from feed details replacing the global token
+     */
+    public function testCreatingNtfyWithFeedTokenReplacingGlobalToken(): void
+    {
+        $config = $this->createConfigStubForNtfy();
+        $config->method('getNtfyToken')->willReturn('global-token');
+
+        $feed = $this->feed;
+        $feed['ntfy_url'] = 'https://ntfy.example.net';
+        $feed['ntfy_token'] = 'feed-token';
+
+        $data = (new ServiceConfig($config))->get(new Details($feed));
+
+        $this->assertSame('https://ntfy.example.net', $data['server']);
+        $this->assertSame('feed-token', $data['token']);
     }
 
    /**
@@ -160,7 +178,7 @@ class ServiceConfigTest extends TestCase
         $config = $this->createConfigStubForNtfy();
 
         $feed = $this->feed;
-        $feed['ntfy_token'] = 'a_ntfy_token';
+        $feed['ntfy_token'] = 'feed-token';
 
         $serviceConfig = new ServiceConfig($config);
         $data = $serviceConfig->get(new Details($feed));
@@ -176,7 +194,7 @@ class ServiceConfigTest extends TestCase
         $config = $this->createConfigStubForNtfy();
 
         $feed = $this->feed;
-        $feed['ntfy_topic'] = 'a_ntfy_topic';
+        $feed['ntfy_topic'] = 'feed-topic';
 
         $serviceConfig = new ServiceConfig($config);
         $data = $serviceConfig->get(new Details($feed));
