@@ -362,6 +362,7 @@ final class Validate
     /**
      * Validate active hours options in entries
      *
+     * @throws FeedsException if given active hours are malformed
      * @throws FeedsException if no start time is given or is empty
      * @throws FeedsException if no end time is given or is empty
      * @throws FeedsException if start time format is invalid
@@ -371,9 +372,9 @@ final class Validate
     private function activeHours(): void
     {
         if (array_key_exists('active_hours', $this->details) === true) {
-            if ($this->details['active_hours'] === null) {
+            if (is_array($this->details['active_hours']) === false) {
                 throw new FeedsException(sprintf(
-                    'Required active hours options not given for feed: %s',
+                    'Malformed active hours given for feed: %s',
                     $this->details['name']
                 ));
             }
