@@ -126,6 +126,8 @@ class CheckTest extends TestCase
      */
     public function testCheckFirstTime(): void
     {
+        $this->createCacheFIle(sha1($this->feed['url']), []);
+
         $mock = new GuzzleHttp\Handler\MockHandler([
             new GuzzleHttp\Psr7\Response(200, body: (string) file_get_contents('tests/files/rss-feed.xml'))
         ]);
@@ -144,6 +146,11 @@ class CheckTest extends TestCase
         $check->check();
         $this->assertCount(0, $check->getMessages());
         $this->assertNotEquals('1970-01-01 00:00:00', $check->getNextCheckDate());
+
+        $cacheData = $this->getCacheData(sha1($this->feed['url']));
+
+        $this->assertContains('4a12f90c6959a0b0cc134ea2a0564ade5d779c50', $cacheData['items']);
+        $this->assertContains('3d06d98f7e2ffa7eb1d8ad17f44fa9568088b899', $cacheData['items']);
     }
 
     /**
