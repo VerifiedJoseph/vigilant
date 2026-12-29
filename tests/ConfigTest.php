@@ -230,7 +230,8 @@ class ConfigTest extends TestCase
     }
 
     /**
-     * Test for checking feeds path after `validate()` has run with no VIGILANT_FEEDS_FILE set
+     * Test `getFeedsPath` returns absolute path for feeds file after `validate()`
+     * has run with no `VIGILANT_FEEDS_FILE` set
      */
     public function testFeedsPathAfterValidate(): void
     {
