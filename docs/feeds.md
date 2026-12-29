@@ -62,5 +62,5 @@ Both parameters are required when configuring active hours.
 
 #### Limitations
 
-- The active hours window must start and end on the same day.
+- If the end time is earlier than the start time, the active hours window runs overnight. e.g. `22:00` to `06:00`.
 - Only 24-hour time formats are supported.
