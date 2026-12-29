@@ -62,6 +62,20 @@ class FeedsTest extends TestCase
     }
 
     /**
+     * Test Feeds class with an feeds array that has no entries
+     */
+    public function testNoFeedsExceptionWithNoEntries(): void
+    {
+        $config = $this->createStub(Config::class);
+        $config->method('getFeedsPath')->willReturn(self::getSamplePath('feeds-empty-feeds.yaml'));
+
+        $this->expectException(AppException::class);
+        $this->expectExceptionMessage('No feeds in feeds.yaml');
+
+        new Feeds($config, self::$logger);
+    }
+
+    /**
      * Test Feeds class with an empty file
      */
     public function testNoFeedsExceptionWithEmptyFile(): void
