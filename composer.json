@@ -4,7 +4,7 @@
         "ext-mbstring": "*",
         "symfony/yaml": "^7.1.1",
         "guzzlehttp/guzzle": "^7.4.5",
-        "php-feed-io/feed-io": "^6.1"
+        "php-feed-io/feed-io": "^7.0"
     },
     "autoload": {
         "psr-4": {
